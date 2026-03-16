@@ -1,4 +1,4 @@
-export type CategoryId = 'pitas' | 'assiettes' | 'accompagnements' | 'boissons' | 'desserts' | 'enfants';
+export type CategoryId = 'pitas' | 'accompagnements' | 'boissons' | 'enfants';
 
 export interface Product {
   id: string;
@@ -8,16 +8,14 @@ export interface Product {
   categoryId: CategoryId;
   customizable: boolean;
   badge?: string;
-  color: string; // Gradient color for placeholder
+  color: string;
   image?: string;
 }
 
 export const CATEGORIES = [
   { id: 'pitas', name: 'Pitas & Dürüm', icon: 'Sandwich' },
-  { id: 'assiettes', name: 'Assiettes', icon: 'UtensilsCrossed' },
   { id: 'accompagnements', name: 'Accompagnements', icon: 'UtensilsCrossed' },
   { id: 'boissons', name: 'Boissons', icon: 'GlassWater' },
-  { id: 'desserts', name: 'Desserts', icon: 'Cookie' },
   { id: 'enfants', name: 'Menu Enfant', icon: 'Baby' },
 ] as const;
 
@@ -66,38 +64,6 @@ export const MENU_ITEMS: Product[] = [
     image: '/images/products/durum-royal.png'
   },
 
-  // ASSIETTES
-  {
-    id: 'b1',
-    name: 'Assiette Döner',
-    description: 'Riz basmati, viande au choix, légumes rôtis présentés sur assiette',
-    price: 11.50,
-    categoryId: 'assiettes',
-    customizable: true,
-    color: 'from-orange-100 to-amber-200',
-    image: '/images/products/assiette-doner.png'
-  },
-  {
-    id: 'b2',
-    name: 'Assiette Végé',
-    description: 'Quinoa, pois chiches, légumes grillés, tahini sur assiette',
-    price: 10.50,
-    categoryId: 'assiettes',
-    customizable: true,
-    color: 'from-green-100 to-emerald-200',
-    image: '/images/products/assiette-vege.png'
-  },
-  {
-    id: 'b3',
-    name: 'Assiette Mezze',
-    description: 'Houmous, falafels, salade fattouche, pain pita en assortiment',
-    price: 10.00,
-    categoryId: 'assiettes',
-    customizable: true,
-    color: 'from-teal-100 to-green-200',
-    image: '/images/products/assiette-mezze.png'
-  },
-
   // ACCOMPAGNEMENTS
   {
     id: 'a1',
@@ -118,26 +84,6 @@ export const MENU_ITEMS: Product[] = [
     customizable: false,
     color: 'from-orange-200 to-orange-400',
     image: '/images/products/frites-patates-douces.png'
-  },
-  {
-    id: 'a3',
-    name: 'Salade Fattouche',
-    description: 'Crudités, menthe, pain pita croustillant',
-    price: 3.50,
-    categoryId: 'accompagnements',
-    customizable: false,
-    color: 'from-green-100 to-green-300',
-    image: '/images/products/salade-fattouche.png'
-  },
-  {
-    id: 'a4',
-    name: 'Houmous & Pain',
-    description: 'Houmous crémeux, huile d\'olive, pita chaude',
-    price: 4.50,
-    categoryId: 'accompagnements',
-    customizable: false,
-    color: 'from-amber-100 to-yellow-200',
-    image: '/images/products/houmous-pain.png'
   },
 
   // BOISSONS
@@ -183,56 +129,34 @@ export const MENU_ITEMS: Product[] = [
     image: '/images/products/limonade-maison.png'
   },
 
-  // DESSERTS
-  {
-    id: 's1',
-    name: 'Baklava',
-    description: '3 pièces aux noix et pistaches',
-    price: 4.50,
-    categoryId: 'desserts',
-    customizable: false,
-    color: 'from-amber-100 to-yellow-300',
-    image: '/images/products/baklava.png'
-  },
-  {
-    id: 's2',
-    name: 'Kunafa Crémeuse',
-    description: 'Cheveux d\'ange croustillants, crème, sirop',
-    price: 5.50,
-    categoryId: 'desserts',
-    customizable: false,
-    color: 'from-orange-100 to-amber-200',
-    image: '/images/products/kunafa.png'
-  },
-  
   // ENFANTS
   {
-    id: 'e1', 
-    name: 'P\'tit Döner', 
-    description: 'Mini pita döner poulet, frites maison, jus de fruit', 
-    price: 7.50, 
-    categoryId: 'enfants', 
+    id: 'e1',
+    name: 'P\'tit Döner',
+    description: 'Mini pita döner poulet, frites maison, jus de fruit',
+    price: 7.50,
+    categoryId: 'enfants',
     customizable: false,
-    color: 'from-orange-100 to-yellow-200', 
+    color: 'from-orange-100 to-yellow-200',
     badge: 'Pour les petits',
     image: '/images/products/menu-enfant.png'
   },
   {
-    id: 'e2', 
-    name: 'P\'tit Falafel', 
-    description: 'Mini pita falafel, crudités, jus de fruit', 
-    price: 7.00, 
-    categoryId: 'enfants', 
+    id: 'e2',
+    name: 'P\'tit Falafel',
+    description: 'Mini pita falafel, crudités, jus de fruit',
+    price: 7.00,
+    categoryId: 'enfants',
     customizable: false,
     color: 'from-green-100 to-yellow-100',
     image: '/images/products/menu-enfant.png'
   },
   {
-    id: 'e3', 
-    name: 'Assiette Enfant', 
-    description: 'Riz, viande hachée, légumes, compote de fruits', 
-    price: 8.00, 
-    categoryId: 'enfants', 
+    id: 'e3',
+    name: 'Assiette Enfant',
+    description: 'Riz, viande hachée, légumes, compote de fruits',
+    price: 8.00,
+    categoryId: 'enfants',
     customizable: false,
     color: 'from-yellow-100 to-orange-100',
     image: '/images/products/menu-enfant.png'
@@ -244,7 +168,6 @@ export const CUSTOMIZATION_DATA = {
   bases: [
     { id: 'base_pita', name: 'Pain Pita', icon: '🥙' },
     { id: 'base_durum', name: 'Dürüm (Galette)', icon: '🌯' },
-    { id: 'base_bowl', name: 'En Bol (Riz)', icon: '🥣' }
   ],
   proteins: [
     { id: 'prot_agneau', name: 'Agneau & Veau', price: 0, color: 'bg-orange-200' },
@@ -253,14 +176,13 @@ export const CUSTOMIZATION_DATA = {
     { id: 'prot_mix', name: 'Mix Viandes', price: 1.50, color: 'bg-red-200' }
   ],
   garnishes: [
-    'Salade Verte', 'Tomates', 'Oignons Rouges', 'Chou Rouge', 
-    'Concombres', 'Persil Frais', 'Oignons Sumac', 'Piments Doux'
+    'Salade Verte', 'Tomates', 'Oignons Rouges', 'Concombres', 'Piments Doux'
   ],
   sauces: [
-    { id: 'sauce_blanche', name: 'Sauce Blanche', desc: 'Menthe & Ail' },
-    { id: 'sauce_harissa', name: 'Harissa', desc: 'Piquante' },
-    { id: 'sauce_samourai', name: 'Samouraï', desc: 'Fumé & Épicé' },
-    { id: 'sauce_algerienne', name: 'Algérienne', desc: 'Oignons doux' },
-    { id: 'sauce_tahini', name: 'Tahini', desc: 'Sésame' }
+    { id: 'sauce_blanche', name: 'Sauce Blanche', desc: 'Menthe & Ail', image: '/images/sauces/sauce-blanche.png' },
+    { id: 'sauce_harissa', name: 'Harissa', desc: 'Piquante', image: '/images/sauces/sauce-harissa.png' },
+    { id: 'sauce_samourai', name: 'Samouraï', desc: 'Fumé & Épicé', image: '/images/sauces/sauce-samourai.png' },
+    { id: 'sauce_algerienne', name: 'Algérienne', desc: 'Oignons doux', image: '/images/sauces/sauce-algerienne.png' },
+    { id: 'sauce_tahini', name: 'Tahini', desc: 'Sésame', image: '/images/sauces/sauce-tahini.png' }
   ]
 };

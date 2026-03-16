@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useKiosk } from '@/context/KioskContext';
-import { Utensils } from 'lucide-react';
 
 export function AttractScreen() {
   const { setScreen } = useKiosk();
@@ -18,10 +17,7 @@ export function AttractScreen() {
         className="absolute inset-0 z-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/attract-bg.png)` }}
       />
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/30" />
-      
-      {/* Warm animated glow */}
-      <div className="absolute inset-0 z-10 animate-glow bg-primary/20 mix-blend-overlay pointer-events-none" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/65 to-black/40" />
 
       <div className="relative z-20 flex flex-col items-center text-center px-6">
         <motion.div
@@ -30,11 +26,15 @@ export function AttractScreen() {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="mb-6 flex flex-col items-center"
         >
-          <Utensils className="w-16 h-16 text-primary mb-4" />
-          <h1 className="text-6xl md:text-8xl font-serif font-bold text-white tracking-wider">
-            DÖNER & CO
-          </h1>
-          <div className="h-1 w-24 bg-primary mt-6 mb-8 mx-auto rounded-full" />
+          {/* KEB'S Logo in a white pill container */}
+          <div className="bg-white rounded-3xl px-12 py-6 shadow-2xl mb-8">
+            <img 
+              src={`${import.meta.env.BASE_URL}images/logo-kebs.png`}
+              alt="KEB'S"
+              className="h-28 md:h-36 w-auto"
+            />
+          </div>
+          <div className="h-1 w-24 bg-primary mb-6 mx-auto rounded-full" />
           <p className="text-2xl md:text-3xl text-gray-200 font-light tracking-wide">
             Le Kebab, Réinventé.
           </p>

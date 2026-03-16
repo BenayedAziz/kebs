@@ -14,7 +14,7 @@ export function CustomizeScreen() {
   const [selections, setSelections] = useState<Customizations>({
     base: '',
     protein: undefined,
-    garnishes: [...CUSTOMIZATION_DATA.garnishes], // select all by default
+    garnishes: [...CUSTOMIZATION_DATA.garnishes],
     sauces: []
   });
 
@@ -37,7 +37,7 @@ export function CustomizeScreen() {
       if (isSelected) {
         return { ...prev, sauces: prev.sauces.filter(id => id !== sauceId) };
       } else {
-        if (prev.sauces.length >= 2) return prev; // max 2
+        if (prev.sauces.length >= 2) return prev;
         return { ...prev, sauces: [...prev.sauces, sauceId] };
       }
     });
@@ -45,7 +45,6 @@ export function CustomizeScreen() {
 
   const handleNext = () => {
     if (step < STEPS.length - 1) {
-      // Validation
       if (step === 0 && !selections.base) return;
       if (step === 1 && !selections.protein) return;
       setStep(step + 1);
@@ -71,9 +70,16 @@ export function CustomizeScreen() {
         >
           <ArrowLeft className="w-6 h-6" />
         </button>
-        <div>
-          <h2 className="text-sm text-muted-foreground font-semibold uppercase tracking-wider mb-1">Personnalisation</h2>
-          <h1 className="text-3xl font-serif font-bold text-foreground">{currentItemToCustomize.name}</h1>
+        <div className="flex items-center gap-4">
+          <img 
+            src={`${import.meta.env.BASE_URL}images/broche-kebs.png`}
+            alt="KEB'S"
+            className="h-10 w-auto"
+          />
+          <div>
+            <h2 className="text-sm text-muted-foreground font-semibold uppercase tracking-wider mb-1">Personnalisation</h2>
+            <h1 className="text-3xl font-serif font-bold text-foreground">{currentItemToCustomize.name}</h1>
+          </div>
         </div>
       </header>
 
@@ -109,7 +115,7 @@ export function CustomizeScreen() {
             {step === 0 && (
               <div className="space-y-6">
                 <h3 className="text-3xl font-serif mb-8">Choisissez votre base</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {CUSTOMIZATION_DATA.bases.map(b => (
                     <button
                       key={b.id}
@@ -161,8 +167,8 @@ export function CustomizeScreen() {
             {step === 2 && (
               <div className="space-y-6">
                 <div className="flex justify-between items-end mb-8">
-                  <h3 className="text-3xl font-serif">Ajustez vos crudités</h3>
-                  <span className="text-muted-foreground text-lg">Cochez ce que vous souhaitez garder</span>
+                  <h3 className="text-3xl font-serif">Vos crudités</h3>
+                  <span className="text-muted-foreground text-lg">Décochez ce que vous ne souhaitez pas</span>
                 </div>
                 <div className="flex flex-wrap gap-4">
                   {CUSTOMIZATION_DATA.garnishes.map(g => {
@@ -191,7 +197,7 @@ export function CustomizeScreen() {
             {step === 3 && (
               <div className="space-y-6">
                 <div className="flex justify-between items-end mb-8">
-                  <h3 className="text-3xl font-serif">Choisissez vos sauces</h3>
+                  <h3 className="text-3xl font-serif">Vos sauces</h3>
                   <span className="text-muted-foreground text-lg">Max 2 sauces ({selections.sauces.length}/2)</span>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
@@ -204,22 +210,37 @@ export function CustomizeScreen() {
                         disabled={isDisabled}
                         onClick={() => toggleSauce(s.id)}
                         className={cn(
-                          "p-6 rounded-3xl border-2 flex flex-col items-center text-center gap-3 transition-all duration-200",
+                          "rounded-3xl border-2 flex flex-col items-center text-center overflow-hidden transition-all duration-200",
                           isSelected 
-                            ? "bg-accent border-accent text-accent-foreground shadow-md" 
+                            ? "border-primary shadow-md scale-[1.02]" 
                             : isDisabled
-                              ? "bg-card border-border opacity-50 cursor-not-allowed"
-                              : "bg-card border-border hover:border-accent/50 text-foreground"
+                              ? "border-border opacity-50 cursor-not-allowed"
+                              : "border-border bg-card hover:border-primary/50 text-foreground"
                         )}
                       >
-                        <div className={cn(
-                          "w-16 h-16 rounded-full flex items-center justify-center mb-2",
-                          isSelected ? "bg-white/20" : "bg-accent/10"
-                        )}>
-                           <Check className={cn("w-8 h-8", isSelected ? "opacity-100" : "opacity-0")} />
+                        {/* Sauce photo */}
+                        <div className="w-full h-36 overflow-hidden relative bg-muted">
+                          {s.image ? (
+                            <img 
+                              src={s.image} 
+                              alt={s.name}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-accent/20" />
+                          )}
+                          {isSelected && (
+                            <div className="absolute inset-0 bg-primary/30 flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                                <Check className="w-7 h-7 text-white" />
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        <h4 className="text-xl font-bold">{s.name}</h4>
-                        <p className={cn("text-sm", isSelected ? "text-accent-foreground/80" : "text-muted-foreground")}>{s.desc}</p>
+                        <div className="p-4 w-full">
+                          <h4 className="text-xl font-bold">{s.name}</h4>
+                          <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
+                        </div>
                       </button>
                     );
                   })}

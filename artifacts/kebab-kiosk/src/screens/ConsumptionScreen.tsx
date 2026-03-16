@@ -37,8 +37,13 @@ export function ConsumptionScreen() {
         style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/wood-texture.png)` }}
       />
 
-      <motion.div variants={itemVariants} className="text-center mb-16 relative z-10">
-        <h2 className="text-5xl font-serif text-foreground mb-4">Bienvenue</h2>
+      <motion.div variants={itemVariants} className="text-center mb-16 relative z-10 flex flex-col items-center">
+        <img
+          src={`${import.meta.env.BASE_URL}images/logo-kebs.png`}
+          alt="KEB'S"
+          className="h-20 w-auto mb-6"
+        />
+        <h2 className="text-4xl font-serif text-foreground mb-3">Bienvenue chez KEB'S</h2>
         <p className="text-2xl text-muted-foreground">Comment souhaitez-vous déguster aujourd'hui ?</p>
       </motion.div>
 

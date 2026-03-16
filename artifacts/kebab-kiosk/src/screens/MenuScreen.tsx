@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useKiosk } from '@/context/KioskContext';
 import { CATEGORIES, MENU_ITEMS, Product, CategoryId } from '@/data/menu';
-import { ShoppingCart, ArrowLeft, Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie, Baby } from 'lucide-react';
+import { ShoppingCart, ArrowLeft, Sandwich, UtensilsCrossed, GlassWater, Baby } from 'lucide-react';
 import { Button, cn } from '@/components/ui/Button';
 
-// Icon Map helper
 const IconMap: Record<string, any> = {
-  Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie, Baby
+  Sandwich, UtensilsCrossed, GlassWater, Baby
 };
 
 export function MenuScreen() {
@@ -37,16 +36,20 @@ export function MenuScreen() {
           >
             <ArrowLeft className="w-6 h-6" />
           </button>
-          <h1 className="text-3xl font-serif font-bold text-primary">DÖNER & CO</h1>
-          <div className="px-4 py-1.5 bg-secondary/20 text-secondary-foreground rounded-full text-sm font-semibold">
-            {consumptionMode === 'dine-in' ? 'Sur Place' : 'À Emporter'}
+          <img 
+            src={`${import.meta.env.BASE_URL}images/logo-kebs.png`}
+            alt="KEB'S"
+            className="h-12 w-auto"
+          />
+          <div className="px-4 py-1.5 bg-secondary/20 text-secondary rounded-full text-sm font-semibold border border-secondary/30">
+            {consumptionMode === 'dine-in' ? '🍽 Sur Place' : '🛍 À Emporter'}
           </div>
         </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden">
         {/* Left Sidebar - Categories */}
-        <aside className="w-64 lg:w-80 bg-card border-r border-border shrink-0 py-6 kiosk-scroll">
+        <aside className="w-64 lg:w-72 bg-card border-r border-border shrink-0 py-6 kiosk-scroll">
           <div className="flex flex-col gap-2 px-4">
             {CATEGORIES.map((cat) => {
               const Icon = IconMap[cat.icon];
@@ -63,7 +66,11 @@ export function MenuScreen() {
                       : "hover:bg-muted text-foreground"
                   )}
                 >
-                  {Icon && <Icon className={cn("w-8 h-8", isActive ? "text-primary-foreground" : "text-muted-foreground")} />}
+                  {Icon ? (
+                    <Icon className={cn("w-7 h-7 shrink-0", isActive ? "text-primary-foreground" : "text-muted-foreground")} />
+                  ) : (
+                    <span className="w-7 h-7" />
+                  )}
                   <span className="text-xl font-semibold">{cat.name}</span>
                 </button>
               );
@@ -85,14 +92,19 @@ export function MenuScreen() {
                 key={item.id} 
                 className="bg-card rounded-3xl border border-border overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
+                {/* Image Area */}
                 <div className="h-48 w-full relative overflow-hidden">
                   {item.image ? (
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
                   ) : (
                     <div className={cn("w-full h-full bg-gradient-to-br", item.color)} />
                   )}
                   {item.badge && (
-                    <div className="absolute top-4 left-4 border-2 border-primary text-primary px-3 py-1 font-serif font-bold uppercase tracking-widest text-sm bg-white/80 backdrop-blur-sm rounded-sm transform -rotate-3 shadow-sm">
+                    <div className="absolute top-3 left-3 border-2 border-primary text-primary px-3 py-1 font-serif font-bold uppercase tracking-widest text-xs bg-white/90 backdrop-blur-sm rounded-sm transform -rotate-2 shadow-sm">
                       {item.badge}
                     </div>
                   )}
@@ -100,17 +112,16 @@ export function MenuScreen() {
                 
                 <div className="p-6 flex flex-col flex-1">
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-2xl font-serif font-bold text-foreground pr-2">{item.name}</h3>
-                    <span className="text-xl font-semibold text-primary shrink-0">€{item.price.toFixed(2)}</span>
+                    <h3 className="text-xl font-serif font-bold text-foreground pr-2 leading-tight">{item.name}</h3>
+                    <span className="text-xl font-bold text-primary shrink-0">€{item.price.toFixed(2)}</span>
                   </div>
-                  <p className="text-muted-foreground mb-6 flex-1 text-lg leading-snug">{item.description}</p>
+                  <p className="text-muted-foreground mb-5 flex-1 text-base leading-snug">{item.description}</p>
                   
                   <Button 
                     onClick={() => handleAddProduct(item)}
-                    variant="outline" 
-                    className="w-full text-lg border-2 hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="w-full text-base"
                   >
-                    Ajouter
+                    {item.customizable ? '✦ Personnaliser' : '+ Ajouter'}
                   </Button>
                 </div>
               </div>
