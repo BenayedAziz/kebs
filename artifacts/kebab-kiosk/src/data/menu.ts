@@ -1,4 +1,4 @@
-export type CategoryId = 'pitas' | 'bols' | 'accompagnements' | 'boissons' | 'desserts';
+export type CategoryId = 'pitas' | 'assiettes' | 'accompagnements' | 'boissons' | 'desserts' | 'enfants';
 
 export interface Product {
   id: string;
@@ -9,14 +9,16 @@ export interface Product {
   customizable: boolean;
   badge?: string;
   color: string; // Gradient color for placeholder
+  image?: string;
 }
 
 export const CATEGORIES = [
   { id: 'pitas', name: 'Pitas & Dürüm', icon: 'Sandwich' },
-  { id: 'bols', name: 'Bols', icon: 'Salad' },
+  { id: 'assiettes', name: 'Assiettes', icon: 'UtensilsCrossed' },
   { id: 'accompagnements', name: 'Accompagnements', icon: 'UtensilsCrossed' },
   { id: 'boissons', name: 'Boissons', icon: 'GlassWater' },
   { id: 'desserts', name: 'Desserts', icon: 'Cookie' },
+  { id: 'enfants', name: 'Menu Enfant', icon: 'Baby' },
 ] as const;
 
 export const MENU_ITEMS: Product[] = [
@@ -29,7 +31,8 @@ export const MENU_ITEMS: Product[] = [
     categoryId: 'pitas',
     customizable: true,
     badge: 'Coup de Cœur',
-    color: 'from-orange-100 to-amber-200'
+    color: 'from-orange-100 to-amber-200',
+    image: '/images/products/doner-classique.png'
   },
   {
     id: 'p2',
@@ -38,7 +41,8 @@ export const MENU_ITEMS: Product[] = [
     price: 9.00,
     categoryId: 'pitas',
     customizable: true,
-    color: 'from-yellow-100 to-amber-200'
+    color: 'from-yellow-100 to-amber-200',
+    image: '/images/products/doner-poulet.png'
   },
   {
     id: 'p3',
@@ -48,7 +52,8 @@ export const MENU_ITEMS: Product[] = [
     categoryId: 'pitas',
     customizable: true,
     badge: 'Nouveau',
-    color: 'from-green-100 to-emerald-200'
+    color: 'from-green-100 to-emerald-200',
+    image: '/images/products/doner-vege.png'
   },
   {
     id: 'p4',
@@ -57,36 +62,40 @@ export const MENU_ITEMS: Product[] = [
     price: 11.00,
     categoryId: 'pitas',
     customizable: true,
-    color: 'from-red-100 to-orange-200'
+    color: 'from-red-100 to-orange-200',
+    image: '/images/products/durum-royal.png'
   },
 
-  // BOLS
+  // ASSIETTES
   {
     id: 'b1',
-    name: 'Bol Döner',
-    description: 'Riz basmati, viande au choix, légumes rôtis',
+    name: 'Assiette Döner',
+    description: 'Riz basmati, viande au choix, légumes rôtis présentés sur assiette',
     price: 11.50,
-    categoryId: 'bols',
+    categoryId: 'assiettes',
     customizable: true,
-    color: 'from-orange-100 to-amber-200'
+    color: 'from-orange-100 to-amber-200',
+    image: '/images/products/assiette-doner.png'
   },
   {
     id: 'b2',
-    name: 'Bol Végé',
-    description: 'Quinoa, pois chiches, légumes grillés, tahini',
+    name: 'Assiette Végé',
+    description: 'Quinoa, pois chiches, légumes grillés, tahini sur assiette',
     price: 10.50,
-    categoryId: 'bols',
+    categoryId: 'assiettes',
     customizable: true,
-    color: 'from-green-100 to-emerald-200'
+    color: 'from-green-100 to-emerald-200',
+    image: '/images/products/assiette-vege.png'
   },
   {
     id: 'b3',
-    name: 'Bol Mezze',
-    description: 'Houmous, falafels, salade fattouche, pain pita',
+    name: 'Assiette Mezze',
+    description: 'Houmous, falafels, salade fattouche, pain pita en assortiment',
     price: 10.00,
-    categoryId: 'bols',
+    categoryId: 'assiettes',
     customizable: true,
-    color: 'from-teal-100 to-green-200'
+    color: 'from-teal-100 to-green-200',
+    image: '/images/products/assiette-mezze.png'
   },
 
   // ACCOMPAGNEMENTS
@@ -97,7 +106,8 @@ export const MENU_ITEMS: Product[] = [
     price: 3.50,
     categoryId: 'accompagnements',
     customizable: false,
-    color: 'from-yellow-100 to-amber-300'
+    color: 'from-yellow-100 to-amber-300',
+    image: '/images/products/frites-maison.png'
   },
   {
     id: 'a2',
@@ -106,7 +116,8 @@ export const MENU_ITEMS: Product[] = [
     price: 4.00,
     categoryId: 'accompagnements',
     customizable: false,
-    color: 'from-orange-200 to-orange-400'
+    color: 'from-orange-200 to-orange-400',
+    image: '/images/products/frites-patates-douces.png'
   },
   {
     id: 'a3',
@@ -115,7 +126,8 @@ export const MENU_ITEMS: Product[] = [
     price: 3.50,
     categoryId: 'accompagnements',
     customizable: false,
-    color: 'from-green-100 to-green-300'
+    color: 'from-green-100 to-green-300',
+    image: '/images/products/salade-fattouche.png'
   },
   {
     id: 'a4',
@@ -124,7 +136,8 @@ export const MENU_ITEMS: Product[] = [
     price: 4.50,
     categoryId: 'accompagnements',
     customizable: false,
-    color: 'from-amber-100 to-yellow-200'
+    color: 'from-amber-100 to-yellow-200',
+    image: '/images/products/houmous-pain.png'
   },
 
   // BOISSONS
@@ -135,7 +148,8 @@ export const MENU_ITEMS: Product[] = [
     price: 2.00,
     categoryId: 'boissons',
     customizable: false,
-    color: 'from-blue-50 to-cyan-100'
+    color: 'from-blue-50 to-cyan-100',
+    image: '/images/products/eau-minerale.png'
   },
   {
     id: 'd2',
@@ -144,7 +158,8 @@ export const MENU_ITEMS: Product[] = [
     price: 3.00,
     categoryId: 'boissons',
     customizable: false,
-    color: 'from-red-100 to-red-200'
+    color: 'from-red-100 to-red-200',
+    image: '/images/products/soda.png'
   },
   {
     id: 'd3',
@@ -153,7 +168,8 @@ export const MENU_ITEMS: Product[] = [
     price: 3.50,
     categoryId: 'boissons',
     customizable: false,
-    color: 'from-gray-50 to-gray-100'
+    color: 'from-gray-50 to-gray-100',
+    image: '/images/products/ayran.png'
   },
   {
     id: 'd4',
@@ -163,7 +179,8 @@ export const MENU_ITEMS: Product[] = [
     categoryId: 'boissons',
     customizable: false,
     badge: 'Frais',
-    color: 'from-yellow-100 to-green-100'
+    color: 'from-yellow-100 to-green-100',
+    image: '/images/products/limonade-maison.png'
   },
 
   // DESSERTS
@@ -174,7 +191,8 @@ export const MENU_ITEMS: Product[] = [
     price: 4.50,
     categoryId: 'desserts',
     customizable: false,
-    color: 'from-amber-100 to-yellow-300'
+    color: 'from-amber-100 to-yellow-300',
+    image: '/images/products/baklava.png'
   },
   {
     id: 's2',
@@ -183,8 +201,42 @@ export const MENU_ITEMS: Product[] = [
     price: 5.50,
     categoryId: 'desserts',
     customizable: false,
-    color: 'from-orange-100 to-amber-200'
+    color: 'from-orange-100 to-amber-200',
+    image: '/images/products/kunafa.png'
   },
+  
+  // ENFANTS
+  {
+    id: 'e1', 
+    name: 'P\'tit Döner', 
+    description: 'Mini pita döner poulet, frites maison, jus de fruit', 
+    price: 7.50, 
+    categoryId: 'enfants', 
+    customizable: false,
+    color: 'from-orange-100 to-yellow-200', 
+    badge: 'Pour les petits',
+    image: '/images/products/menu-enfant.png'
+  },
+  {
+    id: 'e2', 
+    name: 'P\'tit Falafel', 
+    description: 'Mini pita falafel, crudités, jus de fruit', 
+    price: 7.00, 
+    categoryId: 'enfants', 
+    customizable: false,
+    color: 'from-green-100 to-yellow-100',
+    image: '/images/products/menu-enfant.png'
+  },
+  {
+    id: 'e3', 
+    name: 'Assiette Enfant', 
+    description: 'Riz, viande hachée, légumes, compote de fruits', 
+    price: 8.00, 
+    categoryId: 'enfants', 
+    customizable: false,
+    color: 'from-yellow-100 to-orange-100',
+    image: '/images/products/menu-enfant.png'
+  }
 ];
 
 // Customization Options

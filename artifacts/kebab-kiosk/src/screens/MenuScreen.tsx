@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useKiosk } from '@/context/KioskContext';
 import { CATEGORIES, MENU_ITEMS, Product, CategoryId } from '@/data/menu';
-import { ShoppingCart, ArrowLeft, Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie } from 'lucide-react';
+import { ShoppingCart, ArrowLeft, Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie, Baby } from 'lucide-react';
 import { Button, cn } from '@/components/ui/Button';
 
 // Icon Map helper
 const IconMap: Record<string, any> = {
-  Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie
+  Sandwich, Salad, UtensilsCrossed, GlassWater, Cookie, Baby
 };
 
 export function MenuScreen() {
@@ -63,7 +63,7 @@ export function MenuScreen() {
                       : "hover:bg-muted text-foreground"
                   )}
                 >
-                  <Icon className={cn("w-8 h-8", isActive ? "text-primary-foreground" : "text-muted-foreground")} />
+                  {Icon && <Icon className={cn("w-8 h-8", isActive ? "text-primary-foreground" : "text-muted-foreground")} />}
                   <span className="text-xl font-semibold">{cat.name}</span>
                 </button>
               );
@@ -85,8 +85,12 @@ export function MenuScreen() {
                 key={item.id} 
                 className="bg-card rounded-3xl border border-border overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
-                {/* Image Area placeholder */}
-                <div className={cn("h-48 w-full bg-gradient-to-br relative p-4", item.color)}>
+                <div className="h-48 w-full relative overflow-hidden">
+                  {item.image ? (
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className={cn("w-full h-full bg-gradient-to-br", item.color)} />
+                  )}
                   {item.badge && (
                     <div className="absolute top-4 left-4 border-2 border-primary text-primary px-3 py-1 font-serif font-bold uppercase tracking-widest text-sm bg-white/80 backdrop-blur-sm rounded-sm transform -rotate-3 shadow-sm">
                       {item.badge}
