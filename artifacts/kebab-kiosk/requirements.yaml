@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For smooth, premium kiosk screen transitions and micro-interactions"
+  "lucide-react": "For UI icons"
+  "clsx": "For class name merging"
+  "tailwind-merge": "For class name merging"
+
+images:
+  - path: "artifacts/kebab-kiosk/public/images/attract-bg.png"
+    description: "Hyper-realistic close up of golden roasted kebab meat on a vertical spit with warm dramatic lighting, dark background, premium street food style"
+    aspect_ratio: "9:16"
+  - path: "artifacts/kebab-kiosk/public/images/wood-texture.png"
+    description: "Subtle light birch wood texture, bright and clean, Scandinavian minimal style"
+    aspect_ratio: "16:9"
+
+notes:
+  - Pure frontend React application for a touchscreen kiosk.
+  - State is managed entirely locally via Context API (no backend needed).
+  - Uses framer-motion for screen transitions instead of URL routing to maintain kiosk immersion.

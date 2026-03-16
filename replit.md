@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── kebab-kiosk/        # Kebab Kiosk ordering UI (React + Vite)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -34,6 +35,29 @@ artifacts-monorepo/
 ├── tsconfig.json           # Root TS project references
 └── package.json            # Root package with hoisted devDeps
 ```
+
+## Artifacts
+
+### `artifacts/kebab-kiosk` — Kebab Kiosk UI
+
+A premium street-food kebab self-service kiosk ordering interface. Purely frontend with all data static/local.
+
+**Screens:**
+1. Attract Screen — animated background with real döner photo, brand name "DÖNER & CO", CTA
+2. Consumption Choice — Dine-in vs. Takeaway selection
+3. Menu — Category sidebar (Pitas, Bols, Accompagnements, Boissons, Desserts) + product grid + floating cart
+4. Customize — Step-by-step builder: Base → Protein → Garnishes → Sauces
+5. Cart — Item list with quantity controls and upsell suggestions
+6. Payment — Terminal animation with Apple Pay/Google Pay icons
+7. Confirmation — Order number and preparation time
+
+**Tech:**
+- React + Vite, framer-motion animations, lucide-react icons
+- Context API for global state (screen, cart, consumption mode)
+- Static menu data in `src/data/menu.ts`
+- Color palette: cream #FAF7F2, terracotta #8B2E1A, sage #7A8C6E, charcoal #1C1C1A
+- Fonts: Playfair Display (headings) + Inter (body)
+- Preview path: `/`
 
 ## TypeScript & Composite Projects
 
