@@ -6,7 +6,7 @@ export type ConsumptionMode = 'dine-in' | 'takeaway' | null;
 
 export interface Customizations {
   base?: string;
-  protein?: { id: string; name: string; price: number };
+  protein?: { id: string; name: string; price: number; color?: string; image?: string };
   garnishes: string[];
   sauces: string[];
 }

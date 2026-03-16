@@ -170,10 +170,10 @@ export const CUSTOMIZATION_DATA = {
     { id: 'base_durum', name: 'Dürüm (Galette)', icon: '🌯' },
   ],
   proteins: [
-    { id: 'prot_agneau', name: 'Agneau & Veau', price: 0, color: 'bg-orange-200' },
-    { id: 'prot_poulet', name: 'Poulet Mariné', price: 0, color: 'bg-yellow-200' },
-    { id: 'prot_vege', name: 'Option Végé (Falafel)', price: 0, color: 'bg-green-200' },
-    { id: 'prot_mix', name: 'Mix Viandes', price: 1.50, color: 'bg-red-200' }
+    { id: 'prot_agneau', name: 'Agneau & Veau', price: 0, color: 'bg-orange-200', image: '/images/viandes/viande-agneau.png' },
+    { id: 'prot_poulet', name: 'Poulet Mariné', price: 0, color: 'bg-yellow-200', image: '/images/viandes/viande-poulet.png' },
+    { id: 'prot_vege', name: 'Option Végé (Falafel)', price: 0, color: 'bg-green-200', image: '/images/viandes/viande-vege.png' },
+    { id: 'prot_mix', name: 'Mix Viandes', price: 1.50, color: 'bg-red-200', image: '/images/viandes/viande-mix.png' }
   ],
   garnishes: [
     'Salade Verte', 'Tomates', 'Oignons Rouges', 'Concombres', 'Piments Doux'

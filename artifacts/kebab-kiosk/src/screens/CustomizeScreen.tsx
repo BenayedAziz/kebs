@@ -151,7 +151,13 @@ export function CustomizeScreen() {
                           : "border-border bg-card hover:border-primary/50"
                       )}
                     >
-                      <div className={cn("w-24 h-24 rounded-full flex-shrink-0", p.color)} />
+                      <div className="w-28 h-28 rounded-2xl flex-shrink-0 overflow-hidden bg-muted">
+                        {p.image ? (
+                          <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className={cn("w-full h-full", p.color)} />
+                        )}
+                      </div>
                       <div className="flex-1">
                         <h4 className="text-2xl font-bold text-foreground">{p.name}</h4>
                         {p.price > 0 && <p className="text-lg text-primary font-semibold mt-1">+ €{p.price.toFixed(2)}</p>}
